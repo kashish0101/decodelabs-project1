@@ -1,0 +1,13 @@
+Change_ID,Description,Impact,Status
+CR001,"Imputed 309 missing 'CouponCode' values with category 'No Coupon' (NaN represents orders where no coupon was applied, not missing data)",Preserved 309 records that would otherwise be dropped,Resolved
+CR002,Checked for exact duplicate rows: 0 found and removed,0 rows removed — dataset already unique,Resolved
+CR003,Checked 'OrderID' for duplicate unique identifiers: 0 found,0 duplicate Order IDs — 100% unique,Resolved
+CR004,"Checked for business-key duplicates (same order details, different Order ID): 0 found",0 found — no re-submitted orders detected,Resolved
+CR005,Standardized 'Date' to ISO 8601 (YYYY-MM-DD). Unparseable dates found: 0,0% error rate on date formats,Resolved
+CR006,Trimmed whitespace across 10 text columns and standardized ID casing,Prevents silent grouping/lookup errors from stray spaces or mixed case,Resolved
+CR007,Enforced 2-decimal numeric precision on 'UnitPrice' and 'TotalPrice',Consistent currency formatting,Resolved
+CR-ID-OrderID,Validated 'OrderID' against expected pattern ^ORD\d{6}$: 0 invalid,0% error rate on unique identifiers,Resolved
+CR-ID-CustomerID,Validated 'CustomerID' against expected pattern ^C\d{5}$: 0 invalid,0% error rate on unique identifiers,Resolved
+CR-ID-TrackingNumber,Validated 'TrackingNumber' against expected pattern ^TRK\d{8}$: 0 invalid,0% error rate on unique identifiers,Resolved
+CR008,Verified TotalPrice = Quantity x UnitPrice for every row: 0 mismatches found,0 mismatches — pricing is internally consistent,Resolved
+CR009,Checked ItemsInCart >= Quantity (logical constraint): 0 violations found,No logical violations,Resolved
